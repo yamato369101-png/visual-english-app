@@ -11,11 +11,12 @@ body{margin:0;background:#f3f6fb;color:#172033;font-family:Arial,sans-serif}
 header{background:#172554;color:white;padding:23px 18px}
 header h1{margin:0;font-size:27px}
 header p{margin:7px 0 0;color:#dbeafe}
-main{max-width:650px;margin:auto;padding:16px}
+main{max-width:680px;margin:auto;padding:16px}
 .card{background:white;padding:18px;border-radius:17px;margin-bottom:15px;box-shadow:0 4px 15px #0000000b}
 h2{font-size:20px;margin:0 0 14px}
 h3{margin:0 0 8px}
 button{border:0;border-radius:11px;padding:13px;background:#e2e8f0;color:#172033;font-size:15px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5}
 .primary{background:#2563eb;color:white}
 .full{width:100%}
 .home-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -28,7 +29,7 @@ nav button{flex:1}
 .question{text-align:center;font-size:27px;font-weight:bold;margin:17px 0}
 .options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
 .options button{background:#f1f5f9;border:2px solid #e2e8f0}
-.options img{width:100%;height:110px;object-fit:cover;border-radius:8px}
+.options img{width:100%;height:110px;object-fit:cover;border-radius:8px;display:block}
 .feedback{font-weight:bold;min-height:26px;margin:13px 0}
 input{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:10px;margin:6px 0 13px;font-size:16px}
 label{font-size:14px;font-weight:bold}
@@ -38,129 +39,126 @@ label{font-size:14px;font-weight:bold}
 .muted{color:#64748b;font-size:13px}
 .back{background:transparent;color:#2563eb;padding:8px 0;margin-bottom:10px}
 .hidden{display:none!important}
+.search-results{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.photo-choice{padding:7px;background:#f1f5f9;border:3px solid transparent;text-align:left}
+.photo-choice.selected{border-color:#2563eb;background:#dbeafe}
+.photo-choice img{width:100%;height:125px;object-fit:cover;border-radius:7px;display:block}
+.photo-choice small{display:block;margin-top:5px;overflow-wrap:anywhere}
+.preview{width:100%;max-height:220px;object-fit:contain;border-radius:12px;background:#f1f5f9}
+.status{font-size:13px;color:#64748b;margin:10px 0}
 </style>
 </head>
 <body>
-
 <header>
 <h1>Visual English</h1>
-<p>写真で覚える、新しい英単語学習。</p>
+<p>Learn English with pictures.</p>
 </header>
 
 <main>
-
-<!-- ホーム -->
 <section id="homePage">
 <div class="card">
 <h2>Welcome!</h2>
-<p>写真と英単語を組み合わせて、楽しく英語を覚えよう。</p>
-<p class="muted" id="homeCount"></p>
-</div>
-
+<p class="muted">写真と英単語を組み合わせて、楽しく英語を覚えよう。</p>
 <div class="home-grid">
-<button class="home-button" onclick="showPage('quizPage')">
-<strong>📸 単語クイズ</strong>
-<span>写真と英単語で学習する</span>
+<button class="home-button" onclick="openQuiz()">
+<strong>📸 クイズ</strong><span>写真と英単語で学習</span>
 </button>
-<button class="home-button" onclick="showPage('listPage')">
-<strong>📖 マイ単語帳</strong>
-<span>登録した単語を確認する</span>
+<button class="home-button" onclick="showPage('listPage');showList()">
+<strong>📖 単語一覧</strong><span>登録した単語を確認</span>
 </button>
 <button class="home-button" onclick="showPage('addPage')">
-<strong>✏️ 単語を追加</strong>
-<span>新しい英単語を登録する</span>
+<strong>＋ 単語を追加</strong><span>好きな単語と写真を登録</span>
 </button>
-<button class="home-button" onclick="showPage('recordPage')">
-<strong>📊 学習記録</strong>
-<span>クイズの正解数を確認する</span>
+<button class="home-button" onclick="showPage('recordPage');showRecord()">
+<strong>📊 学習記録</strong><span>正解数や正答率を確認</span>
 </button>
+</div>
 </div>
 </section>
 
-<!-- クイズ -->
 <section id="quizPage" class="hidden">
 <button class="back" onclick="showPage('homePage')">← ホームに戻る</button>
 <div class="card">
-<h2>単語クイズ</h2>
+<h2>英単語クイズ</h2>
 <nav>
-<button id="photoMode" class="active primary">写真 → 英単語</button>
-<button id="wordMode">英単語 → 写真</button>
+<button id="photoMode" class="primary">写真 → 英語</button>
+<button id="wordMode">英語 → 写真</button>
 </nav>
-<div class="muted" id="progress"></div>
-
-<div id="photoArea">
-<img id="mainPhoto" class="photo" alt="クイズの写真">
-<p>この写真に合う英単語は？</p>
-</div>
-
-<div id="wordArea" hidden>
-<div class="question" id="questionWord"></div>
-<p>この英単語に合う写真は？</p>
-</div>
-
-<div class="options" id="options"></div>
-<div class="feedback" id="feedback"></div>
-<button class="primary full" id="next">次の問題</button>
+<div id="quizArea"></div>
+<div id="feedback" class="feedback"></div>
+<button id="next" class="primary full">次の問題へ</button>
 </div>
 </section>
 
-<!-- 単語帳 -->
 <section id="listPage" class="hidden">
 <button class="back" onclick="showPage('homePage')">← ホームに戻る</button>
 <div class="card">
-<h2>マイ単語帳 <span class="muted" id="count"></span></h2>
-<div id="list"></div>
+<h2>単語一覧</h2>
+<div id="wordList"></div>
 </div>
 </section>
 
-<!-- 単語追加 -->
 <section id="addPage" class="hidden">
 <button class="back" onclick="showPage('homePage')">← ホームに戻る</button>
 <div class="card">
 <h2>単語を追加する</h2>
-<p class="muted">覚えたい単語を自分で登録できます。</p>
+<p class="muted">英単語と写真を登録して、自分だけの単語帳を作ろう。</p>
 
-<label>英単語</label>
-<input id="newWord" placeholder="例：create">
+<label for="newWord">英単語</label>
+<input id="newWord" placeholder="例：develop">
 
-<label>日本語の意味</label>
-<input id="newMeaning" placeholder="例：創造する">
+<label for="newMeaning">日本語の意味</label>
+<input id="newMeaning" placeholder="例：発展させる・開発する">
 
-<label>写真のURL</label>
+<div class="card" style="padding:14px;background:#f8fafc">
+<h3>📷 写真を検索する</h3>
+<p class="muted">入力した英単語に関連する写真を探せるよ。</p>
+<button id="searchPhotos" class="primary full">この単語の写真を検索</button>
+<div id="searchStatus" class="status"></div>
+<div id="searchResults" class="search-results"></div>
+</div>
+
+<label for="newImage">写真のURL（直接入力も可能）</label>
 <input id="newImage" placeholder="https://...">
 
-<button class="primary full" id="add">単語を追加</button>
+<div id="selectedPreview" class="hidden">
+<p class="muted">選択中の写真</p>
+<img id="previewImage" class="preview" alt="選択した写真">
+<p id="photoCredit" class="muted"></p>
+</div>
+
+<button id="add" class="primary full">単語を追加する</button>
 <div class="feedback" id="addFeedback"></div>
 </div>
 </section>
 
-<!-- 学習記録 -->
 <section id="recordPage" class="hidden">
 <button class="back" onclick="showPage('homePage')">← ホームに戻る</button>
 <div class="card">
 <h2>学習記録</h2>
-<p>これまでのクイズ結果</p>
-<h3 id="recordScore">0 / 0 問</h3>
-<p class="muted" id="recordRate">正解率 0%</p>
-<button class="primary full" onclick="resetRecord()">記録をリセット</button>
+<p>正解数：<strong id="correctTotal">0</strong></p>
+<p>問題数：<strong id="questionTotal">0</strong></p>
+<p>正答率：<strong id="accuracy">0%</strong></p>
+<button id="resetRecord">記録をリセット</button>
 </div>
 </section>
-
 </main>
 
 <script>
 const initialWords=[
-{word:"develop",meaning:"発展させる・開発する・成長する",image:"https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=800"},
-{word:"create",meaning:"創造する・作り出す",image:"https://images.unsplash.com/photo-1455390582262-044cdead277a?w=800"},
-{word:"analyze",meaning:"分析する",image:"https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=800"},
-{word:"discover",meaning:"発見する",image:"https://images.unsplash.com/photo-1531058020387-3be344556be6?w=800"},
-{word:"protect",meaning:"守る・保護する",image:"https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800"},
-{word:"improve",meaning:"改善する・向上させる",image:"https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=800"}
+{word:"develop",meaning:"発展させる・開発する・成長する",image:"https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=700"},
+{word:"create",meaning:"創造する・作り出す",image:"https://images.unsplash.com/photo-1455390582262-044cdead277a?w=700"},
+{word:"analyze",meaning:"分析する",image:"https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=700"},
+{word:"discover",meaning:"発見する",image:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=700"},
+{word:"protect",meaning:"守る・保護する",image:"https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=700"},
+{word:"improve",meaning:"改善する・向上させる",image:"https://images.unsplash.com/photo-1499209974431-9dddcece7f88?w=700"}
 ];
 
 let words;
 try{
-words=JSON.parse(localStorage.getItem("visualEnglishWords"))||initialWords;
+const saved=localStorage.getItem("visualEnglishWords");
+words=saved?JSON.parse(saved):initialWords;
+if(!Array.isArray(words))words=initialWords;
 }catch(e){words=initialWords;}
 
 let mode="photo";
@@ -168,8 +166,16 @@ let current=null;
 let answered=false;
 let correctCount=Number(localStorage.getItem("veCorrect"))||0;
 let questionCount=Number(localStorage.getItem("veQuestions"))||0;
+let selectedPhoto=null;
+let photoCandidates=[];
 
 const $=id=>document.getElementById(id);
+
+function escapeHTML(value){
+return String(value??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+}
 
 function save(){
 localStorage.setItem("visualEnglishWords",JSON.stringify(words));
@@ -179,63 +185,44 @@ function showPage(page){
 ["homePage","quizPage","listPage","addPage","recordPage"].forEach(id=>{
 $(id).classList.toggle("hidden",id!==page);
 });
-
-if(page==="homePage"){
-$("homeCount").textContent="現在 "+words.length+" 語を登録中";
-}
-if(page==="quizPage"){
-newQuestion();
-}
-if(page==="listPage"){
-showList();
-}
-if(page==="recordPage"){
-showRecord();
-}
 }
 
 function shuffle(array){
 return [...array].sort(()=>Math.random()-.5);
 }
 
+function openQuiz(){
+showPage("quizPage");
+newQuestion();
+}
+
 function newQuestion(){
 if(words.length<2){
-$("feedback").textContent="単語を2つ以上登録してね。";
-$("options").innerHTML="";
+$("quizArea").innerHTML="クイズには2つ以上の単語が必要です。";
 return;
 }
-
+current=words[Math.floor(Math.random()*words.length)];
 answered=false;
 $("feedback").textContent="";
-current=words[Math.floor(Math.random()*words.length)];
-$("progress").textContent="正解 "+correctCount+" / "+questionCount+" 問";
-$("photoArea").hidden=mode!=="photo";
-$("wordArea").hidden=mode!=="word";
-
-if(mode==="photo"){
-$("mainPhoto").src=current.image;
-}else{
-$("questionWord").textContent=current.word;
-}
-
 const others=shuffle(words.filter(w=>w!==current)).slice(0,3);
 const choices=shuffle([current,...others]);
-$("options").innerHTML="";
-
-choices.forEach(item=>{
-const button=document.createElement("button");
 
 if(mode==="photo"){
-button.textContent=item.word;
+$("quizArea").innerHTML=`
+<img class="photo" src="${escapeHTML(current.image)}" alt="問題の写真">
+<div class="question">この写真を英語で言うと？</div>
+<div class="options">
+${choices.map((w,i)=>`<button data-answer="${i}">${escapeHTML(w.word)}</button>`).join("")}
+</div>`;
 }else{
-const img=document.createElement("img");
-img.src=item.image;
-img.alt="選択肢の写真";
-button.append(img);
+$("quizArea").innerHTML=`
+<div class="question">${escapeHTML(current.word)}</div>
+<div class="options">
+${choices.map((w,i)=>`<button data-answer="${i}"><img src="${escapeHTML(w.image)}" alt="写真候補"></button>`).join("")}
+</div>`;
 }
-
-button.onclick=()=>checkAnswer(item);
-$("options").append(button);
+[...$("quizArea").querySelectorAll("[data-answer]")].forEach((button,i)=>{
+button.addEventListener("click",()=>checkAnswer(choices[i]));
 });
 }
 
@@ -243,103 +230,65 @@ function checkAnswer(item){
 if(answered)return;
 answered=true;
 questionCount++;
+localStorage.setItem("veQuestions",questionCount);
 
 if(item===current){
 correctCount++;
-$("feedback").textContent="正解！ "+current.word+" = "+current.meaning;
-}else{
-$("feedback").textContent="正解は "+current.word+"（"+current.meaning+"）";
-}
-
 localStorage.setItem("veCorrect",correctCount);
-localStorage.setItem("veQuestions",questionCount);
-
-$("progress").textContent="正解 "+correctCount+" / "+questionCount+" 問";
+$("feedback").textContent="⭕ 正解！ "+current.word+" = "+current.meaning;
+$("feedback").style.color="#15803d";
+}else{
+$("feedback").textContent="❌ 正解は "+current.word+"（"+current.meaning+"）";
+$("feedback").style.color="#dc2626";
+}
 }
 
 $("photoMode").onclick=()=>{
 mode="photo";
-$("photoMode").classList.add("active","primary");
-$("wordMode").classList.remove("active","primary");
+$("photoMode").classList.add("primary");
+$("wordMode").classList.remove("primary");
 newQuestion();
 };
 
 $("wordMode").onclick=()=>{
 mode="word";
-$("wordMode").classList.add("active","primary");
-$("photoMode").classList.remove("active","primary");
+$("wordMode").classList.add("primary");
+$("photoMode").classList.remove("primary");
 newQuestion();
 };
 
 $("next").onclick=newQuestion;
 
-$("add").onclick=()=>{
-const word=$("newWord").value.trim();
-const meaning=$("newMeaning").value.trim();
-const image=$("newImage").value.trim();
-
-if(!word||!meaning||!image){
-$("addFeedback").textContent="3つすべて入力してね。";
-return;
-}
-
-if(!/^https:\/\//i.test(image)){
-$("addFeedback").textContent="写真URLはhttps://から始めてね。";
-return;
-}
-
-if(words.some(w=>w.word.toLowerCase()===word.toLowerCase())){
-$("addFeedback").textContent="この単語は登録済みだよ。";
-return;
-}
-
-words.push({word,meaning,image});
-save();
-
-$("newWord").value="";
-$("newMeaning").value="";
-$("newImage").value="";
-$("addFeedback").textContent=word+" を登録したよ！";
-};
-
 function showList(){
-$("count").textContent="("+words.length+"語)";
-$("list").innerHTML="";
+$("wordList").innerHTML=words.map((w,i)=>`
+<div class="word">
+<strong>${escapeHTML(w.word)}</strong>
+<small>${escapeHTML(w.meaning)}</small>
+<img src="${escapeHTML(w.image)}" alt="" style="width:100%;max-height:130px;object-fit:cover;border-radius:9px;margin-top:9px">
+${w.credit?`<small>${escapeHTML(w.credit)}</small>`:""}
+<button data-delete="${i}" style="margin-top:9px">削除</button>
+</div>`).join("")||"まだ単語が登録されていません。";
 
-words.forEach((item,index)=>{
-const div=document.createElement("div");
-div.className="word";
-
-const strong=document.createElement("strong");
-strong.textContent=item.word;
-
-const small=document.createElement("small");
-small.textContent=item.meaning;
-
-const del=document.createElement("button");
-del.textContent="削除";
-del.style.marginTop="8px";
-
-del.onclick=()=>{
-if(confirm(item.word+"を削除しますか？")){
+[...$("wordList").querySelectorAll("[data-delete]")].forEach(button=>{
+button.onclick=()=>{
+const index=Number(button.dataset.delete);
+if(confirm("この単語を削除しますか？")){
 words.splice(index,1);
 save();
 showList();
 }
 };
-
-div.append(strong,small,del);
-$("list").append(div);
 });
 }
 
 function showRecord(){
-$("recordScore").textContent=correctCount+" / "+questionCount+" 問";
-const rate=questionCount?Math.round(correctCount/questionCount*100):0;
-$("recordRate").textContent="正解率 "+rate+"%";
+$("correctTotal").textContent=correctCount;
+$("questionTotal").textContent=questionCount;
+$("accuracy").textContent=questionCount?
+Math.round(correctCount/questionCount*100)+"%":"0%";
 }
 
-function resetRecord(){
+$("resetRecord").onclick=()=>{
 if(confirm("学習記録をリセットしますか？")){
 correctCount=0;
 questionCount=0;
@@ -347,10 +296,146 @@ localStorage.setItem("veCorrect",0);
 localStorage.setItem("veQuestions",0);
 showRecord();
 }
+};
+
+// Wikimedia Commonsで写真を検索
+async function searchPhotos(){
+const term=$("newWord").value.trim();
+if(!term){
+$("searchStatus").textContent="先に英単語を入力してね。";
+return;
 }
+
+$("searchResults").innerHTML="";
+$("searchStatus").textContent="写真を検索しています...";
+selectedPhoto=null;
+$("selectedPreview").classList.add("hidden");
+
+const button=$("searchPhotos");
+button.disabled=true;
+
+try{
+const params=new URLSearchParams({
+action:"query",
+generator:"search",
+gsrsearch:term+" filetype:bitmap",
+gsrnamespace:"6",
+gsrlimit:"12",
+prop:"imageinfo",
+iiprop:"url|extmetadata",
+iiurlwidth:"500",
+format:"json",
+origin:"*"
+});
+
+const response=await fetch(
+"https://commons.wikimedia.org/w/api.php?"+params.toString()
+);
+if(!response.ok)throw new Error("検索に失敗しました");
+
+const data=await response.json();
+const pages=data.query?.pages||{};
+photoCandidates=Object.values(pages)
+.filter(p=>p.imageinfo?.[0]?.thumburl||p.imageinfo?.[0]?.url)
+.map(p=>{
+const info=p.imageinfo[0];
+const meta=info.extmetadata||{};
+return{
+title:p.title,
+image:info.thumburl||info.url,
+original:info.url,
+credit:meta.Artist?.value?.replace(/<[^>]*>/g,"")||"作者情報なし",
+license:meta.LicenseShortName?.value||"ライセンス情報なし",
+source:"https://commons.wikimedia.org/wiki/"+encodeURIComponent(p.title.replace(/ /g,"_"))
+};
+});
+
+if(photoCandidates.length===0){
+$("searchStatus").textContent="写真が見つからなかったよ。別の英単語で試してみてね。";
+return;
+}
+
+$("searchStatus").textContent=photoCandidates.length+"枚の写真が見つかったよ。好きな写真を選んでね。";
+
+$("searchResults").innerHTML=photoCandidates.map((p,i)=>`
+<button class="photo-choice" data-photo="${i}">
+<img src="${escapeHTML(p.image)}" alt="写真候補" loading="lazy">
+<small>${escapeHTML(p.title.replace("File:",""))}</small>
+</button>`).join("");
+
+[...$("searchResults").querySelectorAll("[data-photo]")].forEach(button=>{
+button.onclick=()=>selectPhoto(Number(button.dataset.photo));
+});
+
+}catch(error){
+$("searchStatus").textContent="検索できなかったよ。通信環境を確認してもう一度試してね。";
+console.error(error);
+}finally{
+button.disabled=false;
+}
+}
+
+function selectPhoto(index){
+selectedPhoto=photoCandidates[index];
+if(!selectedPhoto)return;
+
+$("newImage").value=selectedPhoto.image;
+$("previewImage").src=selectedPhoto.image;
+$("photoCredit").textContent=
+"作者："+selectedPhoto.credit+" / ライセンス："+selectedPhoto.license;
+
+$("selectedPreview").classList.remove("hidden");
+
+[...$("searchResults").querySelectorAll(".photo-choice")].forEach((button,i)=>{
+button.classList.toggle("selected",i===index);
+});
+}
+
+$("searchPhotos").onclick=searchPhotos;
+
+$("add").onclick=()=>{
+const word=$("newWord").value.trim();
+const meaning=$("newMeaning").value.trim();
+const image=$("newImage").value.trim();
+
+if(!word||!meaning||!image){
+$("addFeedback").textContent="英単語・意味・写真をすべて入力または選択してね。";
+$("addFeedback").style.color="#dc2626";
+return;
+}
+if(!/^https:\/\//i.test(image)){
+$("addFeedback").textContent="写真のURLは https:// から始まるものを使ってね。";
+$("addFeedback").style.color="#dc2626";
+return;
+}
+if(words.some(w=>w.word.toLowerCase()===word.toLowerCase())){
+$("addFeedback").textContent="この単語はすでに登録されているよ。";
+$("addFeedback").style.color="#dc2626";
+return;
+}
+
+const newItem={word,meaning,image};
+if(selectedPhoto&&selectedPhoto.image===image){
+newItem.credit=selectedPhoto.credit;
+newItem.license=selectedPhoto.license;
+newItem.source=selectedPhoto.source;
+}
+words.push(newItem);
+save();
+
+$("addFeedback").textContent="単語を追加したよ！";
+$("addFeedback").style.color="#15803d";
+$("newWord").value="";
+$("newMeaning").value="";
+$("newImage").value="";
+$("searchResults").innerHTML="";
+$("searchStatus").textContent="";
+$("selectedPreview").classList.add("hidden");
+selectedPhoto=null;
+photoCandidates=[];
+};
 
 showPage("homePage");
 </script>
-
 </body>
 </html>
