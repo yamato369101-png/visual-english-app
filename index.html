@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -9,16 +8,22 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f3f6fb;color:#172033;font-family:Arial,sans-serif}
-header{background:#172554;color:white;padding:24px 18px}
+header{background:#172554;color:white;padding:23px 18px}
 header h1{margin:0;font-size:27px}
 header p{margin:7px 0 0;color:#dbeafe}
 main{max-width:650px;margin:auto;padding:16px}
-nav{display:flex;gap:8px;margin-bottom:15px}
+.card{background:white;padding:18px;border-radius:17px;margin-bottom:15px;box-shadow:0 4px 15px #0000000b}
+h2{font-size:20px;margin:0 0 14px}
+h3{margin:0 0 8px}
 button{border:0;border-radius:11px;padding:13px;background:#e2e8f0;color:#172033;font-size:15px;font-weight:bold;cursor:pointer}
+.primary{background:#2563eb;color:white}
+.full{width:100%}
+.home-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.home-button{background:#eff6ff;text-align:left;padding:18px;min-height:120px}
+.home-button strong{display:block;font-size:17px;margin-bottom:9px;color:#172554}
+.home-button span{font-size:13px;color:#64748b;font-weight:normal}
+nav{display:flex;gap:8px;margin-bottom:15px}
 nav button{flex:1}
-button.active,.primary{background:#2563eb;color:white}
-.card{background:white;padding:17px;border-radius:17px;margin-bottom:15px;box-shadow:0 4px 15px #0000000b}
-h2{font-size:19px;margin:0 0 13px}
 .photo{width:100%;height:230px;object-fit:cover;border-radius:13px;background:#e2e8f0}
 .question{text-align:center;font-size:27px;font-weight:bold;margin:17px 0}
 .options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
@@ -27,11 +32,12 @@ h2{font-size:19px;margin:0 0 13px}
 .feedback{font-weight:bold;min-height:26px;margin:13px 0}
 input{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:10px;margin:6px 0 13px;font-size:16px}
 label{font-size:14px;font-weight:bold}
-.full{width:100%}
-.word{padding:12px 0;border-bottom:1px solid #e2e8f0}
+.word{padding:13px 0;border-bottom:1px solid #e2e8f0}
 .word strong{font-size:17px}
 .word small{display:block;color:#64748b;margin-top:4px}
 .muted{color:#64748b;font-size:13px}
+.back{background:transparent;color:#2563eb;padding:8px 0;margin-bottom:10px}
+.hidden{display:none!important}
 </style>
 </head>
 <body>
@@ -42,43 +48,104 @@ label{font-size:14px;font-weight:bold}
 </header>
 
 <main>
+
+<!-- ホーム -->
+<section id="homePage">
+<div class="card">
+<h2>Welcome!</h2>
+<p>写真と英単語を組み合わせて、楽しく英語を覚えよう。</p>
+<p class="muted" id="homeCount"></p>
+</div>
+
+<div class="home-grid">
+<button class="home-button" onclick="showPage('quizPage')">
+<strong>📸 単語クイズ</strong>
+<span>写真と英単語で学習する</span>
+</button>
+<button class="home-button" onclick="showPage('listPage')">
+<strong>📖 マイ単語帳</strong>
+<span>登録した単語を確認する</span>
+</button>
+<button class="home-button" onclick="showPage('addPage')">
+<strong>✏️ 単語を追加</strong>
+<span>新しい英単語を登録する</span>
+</button>
+<button class="home-button" onclick="showPage('recordPage')">
+<strong>📊 学習記録</strong>
+<span>クイズの正解数を確認する</span>
+</button>
+</div>
+</section>
+
+<!-- クイズ -->
+<section id="quizPage" class="hidden">
+<button class="back" onclick="showPage('homePage')">← ホームに戻る</button>
+<div class="card">
+<h2>単語クイズ</h2>
 <nav>
-<button id="photoMode" class="active">写真 → 英単語</button>
+<button id="photoMode" class="active primary">写真 → 英単語</button>
 <button id="wordMode">英単語 → 写真</button>
 </nav>
-
-<section class="card">
 <div class="muted" id="progress"></div>
+
 <div id="photoArea">
 <img id="mainPhoto" class="photo" alt="クイズの写真">
 <p>この写真に合う英単語は？</p>
 </div>
+
 <div id="wordArea" hidden>
 <div class="question" id="questionWord"></div>
 <p>この英単語に合う写真は？</p>
 </div>
+
 <div class="options" id="options"></div>
 <div class="feedback" id="feedback"></div>
 <button class="primary full" id="next">次の問題</button>
+</div>
 </section>
 
-<section class="card">
-<h2>単語を追加する</h2>
-<p class="muted">覚えたい単語を自分で登録できます。</p>
-<label>英単語</label>
-<input id="newWord" placeholder="例：create">
-<label>日本語の意味</label>
-<input id="newMeaning" placeholder="例：創造する">
-<label>写真のURL</label>
-<input id="newImage" placeholder="https://...">
-<button class="primary full" id="add">単語を追加</button>
-<div class="feedback" id="addFeedback"></div>
-</section>
-
-<section class="card">
+<!-- 単語帳 -->
+<section id="listPage" class="hidden">
+<button class="back" onclick="showPage('homePage')">← ホームに戻る</button>
+<div class="card">
 <h2>マイ単語帳 <span class="muted" id="count"></span></h2>
 <div id="list"></div>
+</div>
 </section>
+
+<!-- 単語追加 -->
+<section id="addPage" class="hidden">
+<button class="back" onclick="showPage('homePage')">← ホームに戻る</button>
+<div class="card">
+<h2>単語を追加する</h2>
+<p class="muted">覚えたい単語を自分で登録できます。</p>
+
+<label>英単語</label>
+<input id="newWord" placeholder="例：create">
+
+<label>日本語の意味</label>
+<input id="newMeaning" placeholder="例：創造する">
+
+<label>写真のURL</label>
+<input id="newImage" placeholder="https://...">
+
+<button class="primary full" id="add">単語を追加</button>
+<div class="feedback" id="addFeedback"></div>
+</div>
+</section>
+
+<!-- 学習記録 -->
+<section id="recordPage" class="hidden">
+<button class="back" onclick="showPage('homePage')">← ホームに戻る</button>
+<div class="card">
+<h2>学習記録</h2>
+<p>これまでのクイズ結果</p>
+<h3 id="recordScore">0 / 0 問</h3>
+<p class="muted" id="recordRate">正解率 0%</p>
+<button class="primary full" onclick="resetRecord()">記録をリセット</button>
+</div>
+</section>
+
 </main>
 
 <script>
@@ -94,20 +161,37 @@ const initialWords=[
 let words;
 try{
 words=JSON.parse(localStorage.getItem("visualEnglishWords"))||initialWords;
-}catch(e){
-words=initialWords;
-}
+}catch(e){words=initialWords;}
 
 let mode="photo";
 let current=null;
 let answered=false;
-let correctCount=0;
-let questionCount=0;
+let correctCount=Number(localStorage.getItem("veCorrect"))||0;
+let questionCount=Number(localStorage.getItem("veQuestions"))||0;
 
 const $=id=>document.getElementById(id);
 
 function save(){
 localStorage.setItem("visualEnglishWords",JSON.stringify(words));
+}
+
+function showPage(page){
+["homePage","quizPage","listPage","addPage","recordPage"].forEach(id=>{
+$(id).classList.toggle("hidden",id!==page);
+});
+
+if(page==="homePage"){
+$("homeCount").textContent="現在 "+words.length+" 語を登録中";
+}
+if(page==="quizPage"){
+newQuestion();
+}
+if(page==="listPage"){
+showList();
+}
+if(page==="recordPage"){
+showRecord();
+}
 }
 
 function shuffle(array){
@@ -167,20 +251,23 @@ $("feedback").textContent="正解！ "+current.word+" = "+current.meaning;
 $("feedback").textContent="正解は "+current.word+"（"+current.meaning+"）";
 }
 
+localStorage.setItem("veCorrect",correctCount);
+localStorage.setItem("veQuestions",questionCount);
+
 $("progress").textContent="正解 "+correctCount+" / "+questionCount+" 問";
 }
 
 $("photoMode").onclick=()=>{
 mode="photo";
-$("photoMode").classList.add("active");
-$("wordMode").classList.remove("active");
+$("photoMode").classList.add("active","primary");
+$("wordMode").classList.remove("active","primary");
 newQuestion();
 };
 
 $("wordMode").onclick=()=>{
 mode="word";
-$("wordMode").classList.add("active");
-$("photoMode").classList.remove("active");
+$("wordMode").classList.add("active","primary");
+$("photoMode").classList.remove("active","primary");
 newQuestion();
 };
 
@@ -213,9 +300,6 @@ $("newWord").value="";
 $("newMeaning").value="";
 $("newImage").value="";
 $("addFeedback").textContent=word+" を登録したよ！";
-
-showList();
-newQuestion();
 };
 
 function showList(){
@@ -241,7 +325,6 @@ if(confirm(item.word+"を削除しますか？")){
 words.splice(index,1);
 save();
 showList();
-newQuestion();
 }
 };
 
@@ -250,8 +333,23 @@ $("list").append(div);
 });
 }
 
-showList();
-newQuestion();
+function showRecord(){
+$("recordScore").textContent=correctCount+" / "+questionCount+" 問";
+const rate=questionCount?Math.round(correctCount/questionCount*100):0;
+$("recordRate").textContent="正解率 "+rate+"%";
+}
+
+function resetRecord(){
+if(confirm("学習記録をリセットしますか？")){
+correctCount=0;
+questionCount=0;
+localStorage.setItem("veCorrect",0);
+localStorage.setItem("veQuestions",0);
+showRecord();
+}
+}
+
+showPage("homePage");
 </script>
 
 </body>
