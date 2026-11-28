@@ -1,5 +1,86 @@
 
 
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visual English</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6fb;color:#172033;font-family:Arial,sans-serif}
+header{background:#172554;color:white;padding:24px 18px}
+header h1{margin:0;font-size:27px}
+header p{margin:7px 0 0;color:#dbeafe}
+main{max-width:650px;margin:auto;padding:16px}
+nav{display:flex;gap:8px;margin-bottom:15px}
+button{border:0;border-radius:11px;padding:13px;background:#e2e8f0;color:#172033;font-size:15px;font-weight:bold;cursor:pointer}
+nav button{flex:1}
+button.active,.primary{background:#2563eb;color:white}
+.card{background:white;padding:17px;border-radius:17px;margin-bottom:15px;box-shadow:0 4px 15px #0000000b}
+h2{font-size:19px;margin:0 0 13px}
+.photo{width:100%;height:230px;object-fit:cover;border-radius:13px;background:#e2e8f0}
+.question{text-align:center;font-size:27px;font-weight:bold;margin:17px 0}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
+.options button{background:#f1f5f9;border:2px solid #e2e8f0}
+.options img{width:100%;height:110px;object-fit:cover;border-radius:8px}
+.feedback{font-weight:bold;min-height:26px;margin:13px 0}
+input{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:10px;margin:6px 0 13px;font-size:16px}
+label{font-size:14px;font-weight:bold}
+.full{width:100%}
+.word{padding:12px 0;border-bottom:1px solid #e2e8f0}
+.word strong{font-size:17px}
+.word small{display:block;color:#64748b;margin-top:4px}
+.muted{color:#64748b;font-size:13px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Visual English</h1>
+<p>写真で覚える、新しい英単語学習。</p>
+</header>
+
+<main>
+<nav>
+<button id="photoMode" class="active">写真 → 英単語</button>
+<button id="wordMode">英単語 → 写真</button>
+</nav>
+
+<section class="card">
+<div class="muted" id="progress"></div>
+<div id="photoArea">
+<img id="mainPhoto" class="photo" alt="クイズの写真">
+<p>この写真に合う英単語は？</p>
+</div>
+<div id="wordArea" hidden>
+<div class="question" id="questionWord"></div>
+<p>この英単語に合う写真は？</p>
+</div>
+<div class="options" id="options"></div>
+<div class="feedback" id="feedback"></div>
+<button class="primary full" id="next">次の問題</button>
+</section>
+
+<section class="card">
+<h2>単語を追加する</h2>
+<p class="muted">覚えたい単語を自分で登録できます。</p>
+<label>英単語</label>
+<input id="newWord" placeholder="例：create">
+<label>日本語の意味</label>
+<input id="newMeaning" placeholder="例：創造する">
+<label>写真のURL</label>
+<input id="newImage" placeholder="https://...">
+<button class="primary full" id="add">単語を追加</button>
+<div class="feedback" id="addFeedback"></div>
+</section>
+
+<section class="card">
+<h2>マイ単語帳 <span class="muted" id="count"></span></h2>
+<div id="list"></div>
+</section>
+</main>
+
 <script>
 const initialWords=[
 {word:"develop",meaning:"発展させる・開発する・成長する",image:"https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=800"},
@@ -13,7 +94,9 @@ const initialWords=[
 let words;
 try{
 words=JSON.parse(localStorage.getItem("visualEnglishWords"))||initialWords;
-}catch(e){words=initialWords;}
+}catch(e){
+words=initialWords;
+}
 
 let mode="photo";
 let current=null;
@@ -170,3 +253,6 @@ $("list").append(div);
 showList();
 newQuestion();
 </script>
+
+</body>
+</html>
