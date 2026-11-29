@@ -3,134 +3,200 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
 <title>Visual English</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f3f6fb;color:#172033;font-family:Arial,sans-serif}
-header{background:#172554;color:white;padding:23px 18px}
-header h1{margin:0;font-size:27px}
-header p{margin:7px 0 0;color:#dbeafe}
-main{max-width:680px;margin:auto;padding:16px}
-.card{background:white;padding:18px;border-radius:17px;margin-bottom:15px;box-shadow:0 4px 15px #0000000b}
-h2{font-size:20px;margin:0 0 14px}
-h3{margin:0 0 8px}
-button{border:0;border-radius:11px;padding:13px;background:#e2e8f0;color:#172033;font-size:15px;font-weight:bold;cursor:pointer}
-button:disabled{opacity:.5}
-.primary{background:#2563eb;color:white}
-.full{width:100%}
-.home-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.home-button{background:#eff6ff;text-align:left;padding:18px;min-height:120px}
-.home-button strong{display:block;font-size:17px;margin-bottom:9px;color:#172554}
-.home-button span{font-size:13px;color:#64748b;font-weight:normal}
-nav{display:flex;gap:8px;margin-bottom:15px}
-nav button{flex:1}
-.photo{width:100%;height:230px;object-fit:cover;border-radius:13px;background:#e2e8f0}
-.question{text-align:center;font-size:27px;font-weight:bold;margin:17px 0}
-.options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
-.options button{background:#f1f5f9;border:2px solid #e2e8f0}
-.options img{width:100%;height:110px;object-fit:cover;border-radius:8px;display:block}
-.feedback{font-weight:bold;min-height:26px;margin:13px 0}
-input{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:10px;margin:6px 0 13px;font-size:16px}
-label{font-size:14px;font-weight:bold}
-.word{padding:13px 0;border-bottom:1px solid #e2e8f0}
-.word strong{font-size:17px}
-.word small{display:block;color:#64748b;margin-top:4px}
-.muted{color:#64748b;font-size:13px}
-.back{background:transparent;color:#2563eb;padding:8px 0;margin-bottom:10px}
-.hidden{display:none!important}
-.search-results{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.photo-choice{padding:7px;background:#f1f5f9;border:3px solid transparent;text-align:left}
-.photo-choice.selected{border-color:#2563eb;background:#dbeafe}
-.photo-choice img{width:100%;height:125px;object-fit:cover;border-radius:7px;display:block}
-.photo-choice small{display:block;margin-top:5px;overflow-wrap:anywhere}
-.preview{width:100%;max-height:220px;object-fit:contain;border-radius:12px;background:#f1f5f9}
-.status{font-size:13px;color:#64748b;margin:10px 0}
-.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.stat-box{background:#f8fafc;padding:12px;border-radius:12px}
-.stat-number{font-size:23px;font-weight:bold}
-.wrong-item{padding:13px 0;border-bottom:1px solid #e2e8f0}
-.wrong-item:last-child{border-bottom:0}
-.wrong-count{color:#dc2626;font-size:13px;font-weight:bold}
-</
-/* ===== Visual English Minimal Design ===== */
+
+:root{
+  --blue:#2563eb;
+  --navy:#172554;
+  --text:#172033;
+  --muted:#94a3b8;
+  --line:#e8edf5;
+  --bg:#f8fafc;
+  --white:#ffffff;
+}
 
 body{
-  background:#f8fafc;
-  color:#172033;
-  padding-bottom:85px;
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
   letter-spacing:.1px;
+  padding-bottom:100px;
 }
 
 header{
-  background:#ffffff;
-  color:#172554;
-  padding:27px 20px 20px;
-  border-bottom:1px solid #e8edf5;
+  background:var(--white);
+  color:var(--navy);
+  padding:25px 20px 19px;
+  border-bottom:1px solid var(--line);
 }
 
 header h1{
+  margin:0;
   font-size:26px;
-  letter-spacing:-1px;
   font-weight:800;
+  letter-spacing:-1px;
 }
 
 header p{
-  color:#94a3b8;
+  margin:6px 0 0;
+  color:var(--muted);
   font-size:13px;
 }
 
 main{
+  max-width:680px;
+  margin:auto;
   padding:20px 16px 30px;
 }
 
 .card{
+  background:var(--white);
   border:1px solid #edf0f5;
   border-radius:20px;
   padding:20px;
+  margin-bottom:16px;
   box-shadow:0 5px 22px rgba(15,23,42,.035);
-  margin-bottom:17px;
 }
 
 h2{
   font-size:21px;
+  margin:0 0 15px;
+  color:var(--navy);
   letter-spacing:-.5px;
 }
 
+h3{
+  margin:0 0 8px;
+  color:var(--navy);
+}
+
 button{
+  border:0;
   border-radius:13px;
+  padding:13px;
+  background:#e2e8f0;
+  color:var(--text);
+  font-size:14px;
+  font-weight:700;
+  cursor:pointer;
   transition:background .2s,transform .2s;
+  font-family:inherit;
 }
 
 button:active{
   transform:scale(.98);
 }
 
+button:disabled{
+  opacity:.45;
+  cursor:not-allowed;
+}
+
 .primary{
-  background:#2563eb;
+  background:var(--blue);
   color:white;
 }
 
+.full{
+  width:100%;
+}
+
+.muted{
+  color:#64748b;
+  font-size:13px;
+  line-height:1.6;
+}
+
+.home-intro{
+  margin-bottom:18px;
+}
+
+.home-intro .eyebrow{
+  color:var(--blue);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:1.5px;
+  margin-bottom:8px;
+}
+
+.home-intro h2{
+  font-size:26px;
+  margin-bottom:7px;
+}
+
+.home-intro p{
+  color:#64748b;
+  font-size:13px;
+  line-height:1.7;
+  margin:0;
+}
+
 .home-grid{
-  gap:12px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:11px;
+  margin-top:18px;
 }
 
 .home-button{
   background:#ffffff;
-  border:1px solid #e7edf5;
+  border:1px solid var(--line);
   border-radius:17px;
-  min-height:115px;
-  padding:17px;
+  text-align:left;
+  padding:16px;
+  min-height:112px;
+}
+
+.home-button .home-icon{
+  font-size:22px;
+  display:block;
+  margin-bottom:12px;
 }
 
 .home-button strong{
-  color:#172554;
-  font-size:16px;
+  display:block;
+  color:var(--navy);
+  font-size:15px;
+  margin-bottom:5px;
 }
 
-.home-button span{
-  color:#94a3b8;
-  line-height:1.6;
+.home-button span:last-child{
+  color:var(--muted);
+  font-size:11px;
+  font-weight:500;
+  line-height:1.5;
+}
+
+.section-label{
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:1.4px;
+  color:var(--muted);
+  margin:22px 0 10px;
+}
+
+nav.quiz-modes{
+  display:flex;
+  gap:8px;
+  margin-bottom:16px;
+}
+
+.quiz-modes button{
+  flex:1;
+  background:#f1f5f9;
+  color:#64748b;
+  font-size:13px;
+}
+
+.quiz-modes button.primary{
+  background:var(--blue);
+  color:white;
 }
 
 .photo{
@@ -140,40 +206,58 @@ button:active{
   object-fit:cover;
   border-radius:17px;
   background:#e2e8f0;
+  display:block;
 }
 
 .question{
+  text-align:center;
   font-size:23px;
+  font-weight:800;
   line-height:1.4;
   margin:22px 0;
-  color:#172554;
+  color:var(--navy);
 }
 
 .options{
+  display:grid;
+  grid-template-columns:1fr 1fr;
   gap:12px;
+  margin-top:15px;
 }
 
 .options button{
+  background:#f8fafc;
   border:1px solid #e2e8f0;
   border-radius:15px;
   padding:10px;
-  background:#f8fafc;
+  min-width:0;
 }
 
-.options img{
+.options button img{
+  width:100%;
   height:145px;
+  object-fit:cover;
   border-radius:10px;
+  display:block;
 }
 
 .feedback{
-  padding:8px 0;
-  line-height:1.6;
+  font-weight:700;
+  min-height:26px;
+  margin:14px 0;
+  line-height:1.7;
+  font-size:14px;
 }
 
 input{
+  width:100%;
+  padding:14px;
   border:1px solid #e2e8f0;
   border-radius:12px;
   background:#fbfdff;
+  margin:7px 0 15px;
+  font-size:16px;
+  font-family:inherit;
 }
 
 input:focus{
@@ -181,25 +265,135 @@ input:focus{
   border-color:#60a5fa;
 }
 
+label{
+  font-size:13px;
+  font-weight:700;
+  color:var(--navy);
+}
+
+.word{
+  padding:16px 0;
+  border-bottom:1px solid var(--line);
+}
+
+.word:last-child{
+  border-bottom:0;
+}
+
+.word strong{
+  font-size:17px;
+  color:var(--navy);
+}
+
+.word small{
+  display:block;
+  color:#64748b;
+  margin-top:5px;
+  line-height:1.5;
+}
+
+.back{
+  background:transparent;
+  color:var(--blue);
+  padding:8px 0;
+  margin-bottom:10px;
+}
+
+.hidden{
+  display:none!important;
+}
+
+.search-results{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-top:12px;
+}
+
 .photo-choice{
+  padding:7px;
+  background:#f1f5f9;
+  border:3px solid transparent;
+  text-align:left;
   border-radius:13px;
   overflow:hidden;
 }
 
+.photo-choice.selected{
+  border-color:var(--blue);
+  background:#dbeafe;
+}
+
 .photo-choice img{
+  width:100%;
   height:145px;
+  object-fit:cover;
   border-radius:8px;
+  display:block;
 }
 
-.word{
-  padding:17px 0;
+.photo-choice small{
+  display:block;
+  margin-top:5px;
+  overflow-wrap:anywhere;
+  font-size:11px;
 }
 
-.back{
-  font-weight:bold;
+.preview{
+  width:100%;
+  max-height:240px;
+  object-fit:contain;
+  border-radius:12px;
+  background:#f1f5f9;
 }
 
-/* Bottom Navigation */
+.status{
+  font-size:13px;
+  color:#64748b;
+  margin:10px 0;
+}
+
+.stat-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+}
+
+.stat-box{
+  background:#f8fafc;
+  padding:13px 9px;
+  border-radius:13px;
+  text-align:center;
+}
+
+.stat-number{
+  font-size:24px;
+  font-weight:800;
+  color:var(--navy);
+}
+
+.stat-label{
+  color:var(--muted);
+  font-size:11px;
+  margin-top:5px;
+}
+
+.wrong-item{
+  padding:14px 0;
+  border-bottom:1px solid var(--line);
+}
+
+.wrong-item:last-child{
+  border-bottom:0;
+}
+
+.wrong-count{
+  color:#dc2626;
+  font-size:12px;
+  font-weight:700;
+  margin-top:7px;
+}
+
 .bottom-nav{
   position:fixed;
   z-index:1000;
@@ -211,8 +405,9 @@ input:focus{
   gap:2px;
   padding:9px 5px calc(9px + env(safe-area-inset-bottom));
   background:rgba(255,255,255,.96);
-  border-top:1px solid #e8edf5;
+  border-top:1px solid var(--line);
   backdrop-filter:blur(15px);
+  -webkit-backdrop-filter:blur(15px);
 }
 
 .bottom-nav button{
@@ -220,7 +415,7 @@ input:focus{
   color:#94a3b8;
   padding:7px 1px;
   border-radius:12px;
-  font-size:11px;
+  font-size:10px;
   font-weight:600;
   display:flex;
   flex-direction:column;
@@ -229,138 +424,230 @@ input:focus{
 }
 
 .bottom-nav button span{
-  font-size:19px;
+  font-size:20px;
+  line-height:1.2;
 }
 
 .bottom-nav button.active{
-  color:#2563eb;
+  color:var(--blue);
   background:#eff6ff;
 }
 
-.bottom-nav button:active{
-  transform:scale(.96);
+.review-banner{
+  background:#eff6ff;
+  color:#1d4ed8;
+  padding:12px;
+  border-radius:12px;
+  font-size:12px;
+  margin-bottom:14px;
+}
+
+@media(min-width:600px){
+  .photo{
+    height:400px;
+  }
 }
 </style>
 </head>
+
 <body>
+
 <header>
-<h1>Visual English</h1>
-<p>Learn English with pictures.</p>
+  <h1>Visual English</h1>
+  <p>Learn English with pictures.</p>
 </header>
 
 <main>
+
+<!-- HOME -->
 <section id="homePage">
-<div class="card">
-<h2>Welcome!</h2>
-<p class="muted">写真と英単語を組み合わせて、楽しく英語を覚えよう。</p>
-<div class="home-grid">
-<button class="home-button" onclick="openQuiz()">
-<strong>📸 クイズ</strong><span>写真と英単語で学習</span>
-</button>
-<button class="home-button" onclick="showPage('listPage');showList()">
-<strong>📖 単語一覧</strong><span>登録した単語を確認</span>
-</button>
-<button class="home-button" onclick="showPage('addPage')">
-<strong>＋ 単語を追加</strong><span>好きな単語と写真を登録</span>
-</button>
-<button class="home-button" onclick="showPage('recordPage');showRecord()">
-<strong>📊 学習記録</strong><span>間違えた単語も確認</span>
-</button>
-</div>
-</div>
+
+  <div class="card">
+    <div class="home-intro">
+      <div class="eyebrow">VISUAL ENGLISH</div>
+      <h2>Learn something new.</h2>
+      <p>写真と英単語を組み合わせて、楽しみながら英語を覚えよう。</p>
+    </div>
+
+    <div class="home-grid">
+      <button class="home-button" onclick="openQuiz()">
+        <span class="home-icon">◎</span>
+        <strong>クイズ</strong>
+        <span>写真と英単語で学習</span>
+      </button>
+
+      <button class="home-button" onclick="showPage('listPage');showList()">
+        <span class="home-icon">▤</span>
+        <strong>単語一覧</strong>
+        <span>登録した単語を確認</span>
+      </button>
+
+      <button class="home-button" onclick="showPage('addPage')">
+        <span class="home-icon">＋</span>
+        <strong>単語を追加</strong>
+        <span>好きな単語と写真を登録</span>
+      </button>
+
+      <button class="home-button" onclick="showPage('recordPage');showRecord()">
+        <span class="home-icon">▥</span>
+        <strong>学習記録</strong>
+        <span>学習の成果を確認</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-label">YOUR STUDY</div>
+    <h2>Keep learning.</h2>
+    <p class="muted">毎日の積み重ねが、英語力につながる。</p>
+    <button class="primary full" onclick="openQuiz()">学習を始める →</button>
+  </div>
+
 </section>
 
+<!-- QUIZ -->
 <section id="quizPage" class="hidden">
-<button class="back" onclick="showPage('homePage')">← ホームに戻る</button>
-<div class="card">
-<h2 id="quizTitle">英単語クイズ</h2>
-<p id="reviewNotice" class="muted hidden">間違えた単語から出題中！</p>
-<nav>
-<button id="photoMode" class="primary">写真 → 英語</button>
-<button id="wordMode">英語 → 写真</button>
-</nav>
-<div id="quizArea"></div>
-<div id="feedback" class="feedback"></div>
-<button id="next" class="primary full">次の問題へ</button>
-</div>
+  <button class="back" onclick="showPage('homePage')">← ホーム</button>
+
+  <div class="card">
+    <h2 id="quizTitle">英単語クイズ</h2>
+
+    <div id="reviewNotice" class="review-banner hidden">
+      間違えた単語から出題中！
+    </div>
+
+    <nav class="quiz-modes">
+      <button id="photoMode" class="primary">写真 → 英語</button>
+      <button id="wordMode">英語 → 写真</button>
+    </nav>
+
+    <div id="quizArea"></div>
+    <div id="feedback" class="feedback"></div>
+    <button id="next" class="primary full">次の問題へ →</button>
+  </div>
 </section>
 
+<!-- WORD LIST -->
 <section id="listPage" class="hidden">
-<button class="back" onclick="showPage('homePage')">← ホームに戻る</button>
-<div class="card">
-<h2>単語一覧</h2>
-<div id="wordList"></div>
-</div>
+  <button class="back" onclick="showPage('homePage')">← ホーム</button>
+
+  <div class="card">
+    <h2>単語一覧</h2>
+    <p class="muted">登録した英単語を確認できるよ。</p>
+    <div id="wordList"></div>
+  </div>
 </section>
 
+<!-- ADD WORD -->
 <section id="addPage" class="hidden">
-<button class="back" onclick="showPage('homePage')">← ホームに戻る</button>
-<div class="card">
-<h2>単語を追加する</h2>
-<p class="muted">英単語と写真を登録して、自分だけの単語帳を作ろう。</p>
-<label for="newWord">英単語</label>
-<input id="newWord" placeholder="例：develop">
-<label for="newMeaning">日本語の意味</label>
-<input id="newMeaning" placeholder="例：発展させる・開発する">
+  <button class="back" onclick="showPage('homePage')">← ホーム</button>
 
-<div class="card" style="padding:14px;background:#f8fafc">
-<h3>📷 写真を検索する</h3>
-<p class="muted">入力した英単語に関連する写真を探せるよ。</p>
-<button id="searchPhotos" class="primary full">この単語の写真を検索</button>
-<div id="searchStatus" class="status"></div>
-<div id="searchResults" class="search-results"></div>
-</div>
+  <div class="card">
+    <h2>単語を追加する</h2>
+    <p class="muted">英単語と写真を登録して、自分だけの単語帳を作ろう。</p>
 
-<label for="newImage">写真のURL（直接入力も可能）</label>
-<input id="newImage" placeholder="https://...">
-<div id="selectedPreview" class="hidden">
-<p class="muted">選択中の写真</p>
-<img id="previewImage" class="preview" alt="選択した写真">
-<p id="photoCredit" class="muted"></p>
-</div>
-<button id="add" class="primary full">単語を追加する</button>
-<div class="feedback" id="addFeedback"></div>
-</div>
+    <label for="newWord">英単語</label>
+    <input id="newWord" placeholder="例：develop">
+
+    <label for="newMeaning">日本語の意味</label>
+    <input id="newMeaning" placeholder="例：発展させる・開発する">
+
+    <div class="card" style="padding:14px;background:#f8fafc">
+      <h3>📷 写真を検索する</h3>
+      <p class="muted">入力した英単語に関連する写真を探せるよ。</p>
+      <button id="searchPhotos" class="primary full">この単語の写真を検索</button>
+      <div id="searchStatus" class="status"></div>
+      <div id="searchResults" class="search-results"></div>
+    </div>
+
+    <label for="newImage">写真のURL（直接入力も可能）</label>
+    <input id="newImage" placeholder="https://...">
+
+    <div id="selectedPreview" class="hidden">
+      <p class="muted">選択中の写真</p>
+      <img id="previewImage" class="preview" alt="選択した写真">
+      <p id="photoCredit" class="muted"></p>
+    </div>
+
+    <button id="add" class="primary full">単語を追加する</button>
+    <div class="feedback" id="addFeedback"></div>
+  </div>
 </section>
 
+<!-- RECORD -->
 <section id="recordPage" class="hidden">
-<button class="back" onclick="showPage('homePage')">← ホームに戻る</button>
-<div class="card">
-<h2>学習記録</h2>
-<div class="stat-grid">
-<div class="stat-box">
-<div class="stat-number" id="correctTotal">0</div>
-<div class="muted">正解数</div>
-</div>
-<div class="stat-box">
-<div class="stat-number" id="wrongTotal">0</div>
-<div class="muted">不正解数</div>
-</div>
-<div class="stat-box">
-<div class="stat-number" id="accuracy">0%</div>
-<div class="muted">正答率</div>
-</div>
-</div>
-<p class="muted" id="questionTotal">問題数：0</p>
-</div>
+  <button class="back" onclick="showPage('homePage')">← ホーム</button>
 
-<div class="card">
-<h2>❌ 間違えた単語</h2>
-<p class="muted">これまでに間違えた単語と回数を確認できるよ。</p>
-<div id="wrongWordList"></div>
-<button id="reviewButton" class="primary full" style="margin-top:15px">間違えた単語を復習する</button>
-<p id="reviewStatus" class="muted"></p>
-</div>
+  <div class="card">
+    <h2>学習記録</h2>
 
-<div class="card">
-<h2>記録の管理</h2>
-<p class="muted">学習記録と単語ごとの正解・不正解回数をリセットする。</p>
-<button id="resetRecord">記録をリセット</button>
-</div>
+    <div class="stat-grid">
+      <div class="stat-box">
+        <div class="stat-number" id="correctTotal">0</div>
+        <div class="stat-label">正解数</div>
+      </div>
+
+      <div class="stat-box">
+        <div class="stat-number" id="wrongTotal">0</div>
+        <div class="stat-label">不正解数</div>
+      </div>
+
+      <div class="stat-box">
+        <div class="stat-number" id="accuracy">0%</div>
+        <div class="stat-label">正答率</div>
+      </div>
+    </div>
+
+    <p class="muted" id="questionTotal">問題数：0</p>
+  </div>
+
+  <div class="card">
+    <h2>間違えた単語</h2>
+    <p class="muted">苦手な単語を確認して復習しよう。</p>
+
+    <div id="wrongWordList"></div>
+
+    <button id="reviewButton" class="primary full" style="margin-top:15px">
+      間違えた単語を復習する →
+    </button>
+
+    <p id="reviewStatus" class="muted"></p>
+  </div>
+
+  <div class="card">
+    <h2>記録の管理</h2>
+    <p class="muted">学習記録と単語ごとの正解・不正解回数をリセットする。</p>
+    <button id="resetRecord">記録をリセット</button>
+  </div>
 </section>
+
 </main>
 
+<!-- BOTTOM NAVIGATION -->
+<nav class="bottom-nav">
+  <button data-page="homePage" onclick="showPage('homePage')" class="active">
+    <span>⌂</span>ホーム
+  </button>
+
+  <button data-page="quizPage" onclick="openQuiz()">
+    <span>◎</span>クイズ
+  </button>
+
+  <button data-page="listPage" onclick="showPage('listPage');showList()">
+    <span>▤</span>単語
+  </button>
+
+  <button data-page="addPage" onclick="showPage('addPage')">
+    <span>＋</span>追加
+  </button>
+
+  <button data-page="recordPage" onclick="showPage('recordPage');showRecord()">
+    <span>▥</span>記録
+  </button>
+</nav>
+
 <script>
+
 const initialWords=[
 {word:"develop",meaning:"発展させる・開発する・成長する",image:"https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=700"},
 {word:"create",meaning:"創造する・作り出す",image:"https://images.unsplash.com/photo-1455390582262-044cdead277a?w=700"},
@@ -371,47 +658,63 @@ const initialWords=[
 ];
 
 let words;
+
 try{
-const saved=localStorage.getItem("visualEnglishWords");
-words=saved?JSON.parse(saved):initialWords;
-if(!Array.isArray(words))words=initialWords;
-}catch(e){words=initialWords;}
+  const saved=localStorage.getItem("visualEnglishWords");
+  words=saved?JSON.parse(saved):initialWords;
+  if(!Array.isArray(words))words=initialWords;
+}catch(e){
+  words=initialWords;
+}
 
 let mode="photo";
 let current=null;
 let answered=false;
 let reviewMode=false;
+
 let correctCount=Number(localStorage.getItem("veCorrect"))||0;
 let questionCount=Number(localStorage.getItem("veQuestions"))||0;
+
 let selectedPhoto=null;
 let photoCandidates=[];
 
-// 単語ごとの学習記録
 let wordStats={};
+
 try{
-wordStats=JSON.parse(localStorage.getItem("veWordStats")||"{}");
-if(!wordStats||typeof wordStats!=="object"||Array.isArray(wordStats))wordStats={};
-}catch(e){wordStats={};}
-
-function getStats(word){
-if(!wordStats[word])wordStats[word]={correct:0,wrong:0};
-return wordStats[word];
-}
-
-function saveStats(){
-localStorage.setItem("veWordStats",JSON.stringify(wordStats));
+  wordStats=JSON.parse(localStorage.getItem("veWordStats")||"{}");
+  if(!wordStats||typeof wordStats!=="object"||Array.isArray(wordStats)){
+    wordStats={};
+  }
+}catch(e){
+  wordStats={};
 }
 
 const $=id=>document.getElementById(id);
 
 function escapeHTML(value){
-return String(value??"").replace(/[&<>"']/g,c=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-}[c]));
+  return String(value??"").replace(/[&<>"']/g,c=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[c]));
 }
 
 function save(){
-localStorage.setItem("visualEnglishWords",JSON.stringify(
+  localStorage.setItem("visualEnglishWords",JSON.stringify(words));
+}
+
+function getStats(word){
+  if(!wordStats[word]){
+    wordStats[word]={correct:0,wrong:0};
+  }
+  return wordStats[word];
+}
+
+function saveStats(){
+  localStorage.setItem("veWordStats",JSON.stringify(wordStats));
+}
 
 function showPage(page){
   ["homePage","quizPage","listPage","addPage","recordPage"].forEach(id=>{
@@ -423,320 +726,388 @@ function showPage(page){
   });
 }
 
-
-
-
 function shuffle(array){
-return [...array].sort(()=>Math.random()-.5);
+  return [...array].sort(()=>Math.random()-.5);
 }
 
 function openQuiz(){
-reviewMode=false;
-$("quizTitle").textContent="英単語クイズ";
-$("reviewNotice").classList.add("hidden");
-showPage("quizPage");
-newQuestion();
+  reviewMode=false;
+  $("quizTitle").textContent="英単語クイズ";
+  $("reviewNotice").classList.add("hidden");
+  showPage("quizPage");
+  newQuestion();
 }
 
 function openReviewQuiz(){
-const missed=words.filter(w=>(wordStats[w.word]?.wrong||0)>0);
-if(missed.length===0){
-$("reviewStatus").textContent="復習する単語はまだないよ。";
-return;
-}
-reviewMode=true;
-$("quizTitle").textContent="間違えた単語の復習";
-$("reviewNotice").classList.remove("hidden");
-showPage("quizPage");
-newQuestion();
+  const missed=words.filter(w=>(wordStats[w.word]?.wrong||0)>0);
+
+  if(missed.length===0){
+    $("reviewStatus").textContent="復習する単語はまだないよ。";
+    return;
+  }
+
+  reviewMode=true;
+  $("quizTitle").textContent="間違えた単語の復習";
+  $("reviewNotice").classList.remove("hidden");
+  showPage("quizPage");
+  newQuestion();
 }
 
 function newQuestion(){
-const pool=reviewMode?
-words.filter(w=>(wordStats[w.word]?.wrong||0)>0):words;
+  const pool=reviewMode?
+    words.filter(w=>(wordStats[w.word]?.wrong||0)>0):
+    words;
 
-if(pool.length===0){
-$("quizArea").innerHTML="復習する単語がありません。";
-$("feedback").textContent="";
-return;
-}
-if(words.length<2){
-$("quizArea").innerHTML="クイズには2つ以上の単語が必要です。";
-return;
-}
+  if(pool.length===0){
+    $("quizArea").innerHTML="復習する単語がありません。";
+    $("feedback").textContent="";
+    return;
+  }
 
-current=pool[Math.floor(Math.random()*pool.length)];
-answered=false;
-$("feedback").textContent="";
+  if(words.length<2){
+    $("quizArea").innerHTML="クイズには2つ以上の単語が必要です。";
+    $("feedback").textContent="";
+    return;
+  }
 
-// 復習クイズでも選択肢は登録済み単語から作る
-const others=shuffle(words.filter(w=>w!==current)).slice(0,3);
-const choices=shuffle([current,...others]);
+  current=pool[Math.floor(Math.random()*pool.length)];
+  answered=false;
+  $("feedback").textContent="";
 
-if(mode==="photo"){
-$("quizArea").innerHTML=`
-<img class="photo" src="${escapeHTML(current.image)}" alt="問題の写真">
-<div class="question">この写真を英語で言うと？</div>
-<div class="options">
-${choices.map((w,i)=>`<button data-answer="${i}">${escapeHTML(w.word)}</button>`).join("")}
-</div>`;
-}else{
-$("quizArea").innerHTML=`
-<div class="question">${escapeHTML(current.word)}</div>
-<div class="options">
-${choices.map((w,i)=>`<button data-answer="${i}"><img src="${escapeHTML(w.image)}" alt="写真候補"></button>`).join("")}
-</div>`;
-}
+  const others=shuffle(words.filter(w=>w!==current)).slice(0,3);
+  const choices=shuffle([current,...others]);
 
-[...$("quizArea").querySelectorAll("[data-answer]")].forEach((button,i)=>{
-button.addEventListener("click",()=>checkAnswer(choices[i]));
-});
+  if(mode==="photo"){
+    $("quizArea").innerHTML=`
+      <img class="photo" src="${escapeHTML(current.image)}" alt="問題の写真">
+      <div class="question">この写真を英語で言うと？</div>
+      <div class="options">
+        ${choices.map((w,i)=>`
+          <button data-answer="${i}">${escapeHTML(w.word)}</button>
+        `).join("")}
+      </div>
+    `;
+  }else{
+    $("quizArea").innerHTML=`
+      <div class="question">${escapeHTML(current.word)}</div>
+      <div class="options">
+        ${choices.map((w,i)=>`
+          <button data-answer="${i}">
+            <img src="${escapeHTML(w.image)}" alt="写真候補">
+          </button>
+        `).join("")}
+      </div>
+    `;
+  }
+
+  [...$("quizArea").querySelectorAll("[data-answer]")].forEach((button,i)=>{
+    button.addEventListener("click",()=>checkAnswer(choices[i]));
+  });
 }
 
 function checkAnswer(item){
-if(answered)return;
-answered=true;
-questionCount++;
-localStorage.setItem("veQuestions",questionCount);
+  if(answered)return;
 
-const stats=getStats(current.word);
+  answered=true;
+  questionCount++;
+  localStorage.setItem("veQuestions",questionCount);
 
-if(item===current){
-correctCount++;
-stats.correct++;
-localStorage.setItem("veCorrect",correctCount);
-$("feedback").textContent="⭕ 正解！ "+current.word+" = "+current.meaning;
-$("feedback").style.color="#15803d";
-}else{
-stats.wrong++;
-$("feedback").textContent="❌ 正解は "+current.word+"（"+current.meaning+"）";
-$("feedback").style.color="#dc2626";
-}
+  const stats=getStats(current.word);
 
-saveStats();
+  if(item===current){
+    correctCount++;
+    stats.correct++;
+    localStorage.setItem("veCorrect",correctCount);
+
+    $("feedback").textContent=
+      "⭕ 正解！ "+current.word+" = "+current.meaning;
+
+    $("feedback").style.color="#15803d";
+
+  }else{
+    stats.wrong++;
+
+    $("feedback").textContent=
+      "❌ 正解は "+current.word+"（"+current.meaning+"）";
+
+    $("feedback").style.color="#dc2626";
+  }
+
+  saveStats();
 }
 
 $("photoMode").onclick=()=>{
-mode="photo";
-$("photoMode").classList.add("primary");
-$("wordMode").classList.remove("primary");
-newQuestion();
+  mode="photo";
+  $("photoMode").classList.add("primary");
+  $("wordMode").classList.remove("primary");
+  newQuestion();
 };
 
 $("wordMode").onclick=()=>{
-mode="word";
-$("wordMode").classList.add("primary");
-$("photoMode").classList.remove("primary");
-newQuestion();
+  mode="word";
+  $("wordMode").classList.add("primary");
+  $("photoMode").classList.remove("primary");
+  newQuestion();
 };
 
 $("next").onclick=newQuestion;
 
 function showList(){
-$("wordList").innerHTML=words.map((w,i)=>`
-<div class="word">
-<strong>${escapeHTML(w.word)}</strong>
-<small>${escapeHTML(w.meaning)}</small>
-<img src="${escapeHTML(w.image)}" alt="" style="width:100%;max-height:130px;object-fit:cover;border-radius:9px;margin-top:9px">
-${w.credit?`<small>${escapeHTML(w.credit)}</small>`:""}
-<button data-delete="${i}" style="margin-top:9px">削除</button>
-</div>`).join("")||"まだ単語が登録されていません。";
+  $("wordList").innerHTML=words.map((w,i)=>`
+    <div class="word">
+      <strong>${escapeHTML(w.word)}</strong>
+      <small>${escapeHTML(w.meaning)}</small>
 
-[...$("wordList").querySelectorAll("[data-delete]")].forEach(button=>{
-button.onclick=()=>{
-const index=Number(button.dataset.delete);
-if(confirm("この単語を削除しますか？")){
-const deletedWord=words[index].word;
-words.splice(index,1);
-delete wordStats[deletedWord];
-save();
-saveStats();
-showList();
-}
-};
-});
+      <img src="${escapeHTML(w.image)}"
+        alt=""
+        style="width:100%;max-height:160px;object-fit:cover;border-radius:12px;margin-top:10px">
+
+      ${w.credit?`<small>${escapeHTML(w.credit)}</small>`:""}
+
+      <button data-delete="${i}" style="margin-top:10px">
+        削除
+      </button>
+    </div>
+  `).join("")||"まだ単語が登録されていません。";
+
+  [...$("wordList").querySelectorAll("[data-delete]")].forEach(button=>{
+    button.onclick=()=>{
+      const index=Number(button.dataset.delete);
+
+      if(confirm("この単語を削除しますか？")){
+        const deletedWord=words[index].word;
+        words.splice(index,1);
+        delete wordStats[deletedWord];
+
+        save();
+        saveStats();
+        showList();
+      }
+    };
+  });
 }
 
 function showRecord(){
-$("correctTotal").textContent=correctCount;
-$("questionTotal").textContent="問題数："+questionCount;
+  $("correctTotal").textContent=correctCount;
+  $("questionTotal").textContent="問題数："+questionCount;
 
-const wrongTotal=Object.values(wordStats).reduce((sum,s)=>sum+(Number(s.wrong)||0),0);
-$("wrongTotal").textContent=wrongTotal;
-$("accuracy").textContent=questionCount?
-Math.round(correctCount/questionCount*100)+"%":"0%";
+  const wrongTotal=Object.values(wordStats).reduce(
+    (sum,s)=>sum+(Number(s.wrong)||0),0
+  );
 
-const missed=words
-.map(w=>({word:w.word,meaning:w.meaning,wrong:wordStats[w.word]?.wrong||0,correct:wordStats[w.word]?.correct||0}))
-.filter(w=>w.wrong>0)
-.sort((a,b)=>b.wrong-a.wrong);
+  $("wrongTotal").textContent=wrongTotal;
 
-if(missed.length===0){
-$("wrongWordList").innerHTML='<p class="muted">まだ間違えた単語はありません。クイズに挑戦してみよう！</p>';
-}else{
-$("wrongWordList").innerHTML=missed.map(w=>`
-<div class="wrong-item">
-<strong>${escapeHTML(w.word)}</strong>
-<div class="muted">${escapeHTML(w.meaning)}</div>
-<div class="wrong-count">不正解：${w.wrong}回</div>
-<div class="muted">正解：${w.correct}回</div>
-</div>`).join("");
-}
+  $("accuracy").textContent=questionCount?
+    Math.round(correctCount/questionCount*100)+"%":"0%";
 
-$("reviewButton").disabled=missed.length===0;
-$("reviewStatus").textContent=missed.length?
-missed.length+"種類の単語を復習できるよ。":"復習する単語がないよ。";
+  const missed=words
+    .map(w=>({
+      word:w.word,
+      meaning:w.meaning,
+      wrong:wordStats[w.word]?.wrong||0,
+      correct:wordStats[w.word]?.correct||0
+    }))
+    .filter(w=>w.wrong>0)
+    .sort((a,b)=>b.wrong-a.wrong);
+
+  if(missed.length===0){
+    $("wrongWordList").innerHTML=
+      '<p class="muted">まだ間違えた単語はありません。クイズに挑戦してみよう！</p>';
+  }else{
+    $("wrongWordList").innerHTML=missed.map(w=>`
+      <div class="wrong-item">
+        <strong>${escapeHTML(w.word)}</strong>
+        <div class="muted">${escapeHTML(w.meaning)}</div>
+        <div class="wrong-count">不正解：${w.wrong}回</div>
+        <div class="muted">正解：${w.correct}回</div>
+      </div>
+    `).join("");
+  }
+
+  $("reviewButton").disabled=missed.length===0;
+
+  $("reviewStatus").textContent=missed.length?
+    missed.length+"種類の単語を復習できるよ。":
+    "復習する単語がないよ。";
 }
 
 $("reviewButton").onclick=openReviewQuiz;
 
 $("resetRecord").onclick=()=>{
-if(confirm("学習記録をリセットしますか？")){
-correctCount=0;
-questionCount=0;
-wordStats={};
-localStorage.setItem("veCorrect",0);
-localStorage.setItem("veQuestions",0);
-saveStats();
-showRecord();
-}
+  if(confirm("学習記録をリセットしますか？")){
+    correctCount=0;
+    questionCount=0;
+    wordStats={};
+
+    localStorage.setItem("veCorrect",0);
+    localStorage.setItem("veQuestions",0);
+    saveStats();
+
+    showRecord();
+  }
 };
 
 // Wikimedia Commonsで写真を検索
 async function searchPhotos(){
-const term=$("newWord").value.trim();
-if(!term){
-$("searchStatus").textContent="先に英単語を入力してね。";
-return;
-}
+  const term=$("newWord").value.trim();
 
-$("searchResults").innerHTML="";
-$("searchStatus").textContent="写真を検索しています...";
-selectedPhoto=null;
-$("selectedPreview").classList.add("hidden");
+  if(!term){
+    $("searchStatus").textContent="先に英単語を入力してね。";
+    return;
+  }
 
-const button=$("searchPhotos");
-button.disabled=true;
+  $("searchResults").innerHTML="";
+  $("searchStatus").textContent="写真を検索しています...";
+  selectedPhoto=null;
+  $("selectedPreview").classList.add("hidden");
 
-try{
-const params=new URLSearchParams({
-action:"query",
-generator:"search",
-gsrsearch:term+" filetype:bitmap",
-gsrnamespace:"6",
-gsrlimit:"12",
-prop:"imageinfo",
-iiprop:"url|extmetadata",
-iiurlwidth:"500",
-format:"json",
-origin:"*"
-});
+  const button=$("searchPhotos");
+  button.disabled=true;
 
-const response=await fetch("https://commons.wikimedia.org/w/api.php?"+params.toString());
-if(!response.ok)throw new Error("検索に失敗しました");
+  try{
+    const params=new URLSearchParams({
+      action:"query",
+      generator:"search",
+      gsrsearch:term+" filetype:bitmap",
+      gsrnamespace:"6",
+      gsrlimit:"12",
+      prop:"imageinfo",
+      iiprop:"url|extmetadata",
+      iiurlwidth:"500",
+      format:"json",
+      origin:"*"
+    });
 
-const data=await response.json();
-const pages=data.query?.pages||{};
+    const response=await fetch(
+      "https://commons.wikimedia.org/w/api.php?"+params.toString()
+    );
 
-photoCandidates=Object.values(pages)
-.filter(p=>p.imageinfo?.[0]?.thumburl||p.imageinfo?.[0]?.url)
-.map(p=>{
-const info=p.imageinfo[0];
-const meta=info.extmetadata||{};
-return{
-title:p.title,
-image:info.thumburl||info.url,
-original:info.url,
-credit:meta.Artist?.value?.replace(/<[^>]*>/g,"")||"作者情報なし",
-license:meta.LicenseShortName?.value||"ライセンス情報なし",
-source:"https://commons.wikimedia.org/wiki/"+encodeURIComponent(p.title.replace(/ /g,"_"))
-};
-});
+    if(!response.ok)throw new Error("検索に失敗しました");
 
-if(photoCandidates.length===0){
-$("searchStatus").textContent="写真が見つからなかったよ。別の英単語で試してみてね。";
-return;
-}
+    const data=await response.json();
+    const pages=data.query?.pages||{};
 
-$("searchStatus").textContent=photoCandidates.length+"枚の写真が見つかったよ。好きな写真を選んでね。";
+    photoCandidates=Object.values(pages)
+      .filter(p=>p.imageinfo?.[0]?.thumburl||p.imageinfo?.[0]?.url)
+      .map(p=>{
+        const info=p.imageinfo[0];
+        const meta=info.extmetadata||{};
 
-$("searchResults").innerHTML=photoCandidates.map((p,i)=>`
-<button class="photo-choice" data-photo="${i}">
-<img src="${escapeHTML(p.image)}" alt="写真候補" loading="lazy">
-<small>${escapeHTML(p.title.replace("File:",""))}</small>
-</button>`).join("");
+        return{
+          title:p.title,
+          image:info.thumburl||info.url,
+          original:info.url,
+          credit:meta.Artist?.value?.replace(/<[^>]*>/g,"")||"作者情報なし",
+          license:meta.LicenseShortName?.value||"ライセンス情報なし",
+          source:"https://commons.wikimedia.org/wiki/"+
+            encodeURIComponent(p.title.replace(/ /g,"_"))
+        };
+      });
 
-[...$("searchResults").querySelectorAll("[data-photo]")].forEach(button=>{
-button.onclick=()=>selectPhoto(Number(button.dataset.photo));
-});
+    if(photoCandidates.length===0){
+      $("searchStatus").textContent=
+        "写真が見つからなかったよ。別の英単語で試してみてね。";
+      return;
+    }
 
-}catch(error){
-$("searchStatus").textContent="検索できなかったよ。通信環境を確認してもう一度試してね。";
-console.error(error);
-}finally{
-button.disabled=false;
-}
+    $("searchStatus").textContent=
+      photoCandidates.length+"枚の写真が見つかったよ。好きな写真を選んでね。";
+
+    $("searchResults").innerHTML=photoCandidates.map((p,i)=>`
+      <button class="photo-choice" data-photo="${i}">
+        <img src="${escapeHTML(p.image)}" alt="写真候補" loading="lazy">
+        <small>${escapeHTML(p.title.replace("File:",""))}</small>
+      </button>
+    `).join("");
+
+    [...$("searchResults").querySelectorAll("[data-photo]")].forEach(button=>{
+      button.onclick=()=>selectPhoto(Number(button.dataset.photo));
+    });
+
+  }catch(error){
+    $("searchStatus").textContent=
+      "検索できなかったよ。通信環境を確認してもう一度試してね。";
+    console.error(error);
+
+  }finally{
+    button.disabled=false;
+  }
 }
 
 function selectPhoto(index){
-selectedPhoto=photoCandidates[index];
-if(!selectedPhoto)return;
+  selectedPhoto=photoCandidates[index];
 
-$("newImage").value=selectedPhoto.image;
-$("previewImage").src=selectedPhoto.image;
-$("photoCredit").textContent="作者："+selectedPhoto.credit+" / ライセンス："+selectedPhoto.license;
-$("selectedPreview").classList.remove("hidden");
+  if(!selectedPhoto)return;
 
-[...$("searchResults").querySelectorAll(".photo-choice")].forEach((button,i)=>{
-button.classList.toggle("selected",i===index);
-});
+  $("newImage").value=selectedPhoto.image;
+  $("previewImage").src=selectedPhoto.image;
+
+  $("photoCredit").textContent=
+    "作者："+selectedPhoto.credit+
+    " / ライセンス："+selectedPhoto.license;
+
+  $("selectedPreview").classList.remove("hidden");
+
+  [...$("searchResults").querySelectorAll(".photo-choice")].forEach((button,i)=>{
+    button.classList.toggle("selected",i===index);
+  });
 }
 
 $("searchPhotos").onclick=searchPhotos;
 
 $("add").onclick=()=>{
-const word=$("newWord").value.trim();
-const meaning=$("newMeaning").value.trim();
-const image=$("newImage").value.trim();
+  const word=$("newWord").value.trim();
+  const meaning=$("newMeaning").value.trim();
+  const image=$("newImage").value.trim();
 
-if(!word||!meaning||!image){
-$("addFeedback").textContent="英単語・意味・写真をすべて入力または選択してね。";
-$("addFeedback").style.color="#dc2626";
-return;
-}
-if(!/^https:\/\//i.test(image)){
-$("addFeedback").textContent="写真のURLは https:// から始まるものを使ってね。";
-$("addFeedback").style.color="#dc2626";
-return;
-}
-if(words.some(w=>w.word.toLowerCase()===word.toLowerCase())){
-$("addFeedback").textContent="この単語はすでに登録されているよ。";
-$("addFeedback").style.color="#dc2626";
-return;
-}
+  if(!word||!meaning||!image){
+    $("addFeedback").textContent=
+      "英単語・意味・写真をすべて入力または選択してね。";
+    $("addFeedback").style.color="#dc2626";
+    return;
+  }
 
-const newItem={word,meaning,image};
-if(selectedPhoto&&selectedPhoto.image===image){
-newItem.credit=selectedPhoto.credit;
-newItem.license=selectedPhoto.license;
-newItem.source=selectedPhoto.source;
-}
-words.push(newItem);
-save();
+  if(!/^https:\/\//i.test(image)){
+    $("addFeedback").textContent=
+      "写真のURLは https:// から始まるものを使ってね。";
+    $("addFeedback").style.color="#dc2626";
+    return;
+  }
 
-$("addFeedback").textContent="単語を追加したよ！";
-$("addFeedback").style.color="#15803d";
-$("newWord").value="";
-$("newMeaning").value="";
-$("newImage").value="";
-$("searchResults").innerHTML="";
-$("searchStatus").textContent="";
-$("selectedPreview").classList.add("hidden");
-selectedPhoto=null;
-photoCandidates=[];
+  if(words.some(w=>w.word.toLowerCase()===word.toLowerCase())){
+    $("addFeedback").textContent=
+      "この単語はすでに登録されているよ。";
+    $("addFeedback").style.color="#dc2626";
+    return;
+  }
+
+  const newItem={word,meaning,image};
+
+  if(selectedPhoto&&selectedPhoto.image===image){
+    newItem.credit=selectedPhoto.credit;
+    newItem.license=selectedPhoto.license;
+    newItem.source=selectedPhoto.source;
+  }
+
+  words.push(newItem);
+  save();
+
+  $("addFeedback").textContent="単語を追加したよ！";
+  $("addFeedback").style.color="#15803d";
+
+  $("newWord").value="";
+  $("newMeaning").value="";
+  $("newImage").value="";
+  $("searchResults").innerHTML="";
+  $("searchStatus").textContent="";
+  $("selectedPreview").classList.add("hidden");
+
+  selectedPhoto=null;
+  photoCandidates=[];
 };
 
 showPage("homePage");
+
 </script>
 </body>
 </html>
