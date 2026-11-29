@@ -52,6 +52,194 @@ label{font-size:14px;font-weight:bold}
 .wrong-item{padding:13px 0;border-bottom:1px solid #e2e8f0}
 .wrong-item:last-child{border-bottom:0}
 .wrong-count{color:#dc2626;font-size:13px;font-weight:bold}
+</
+/* ===== Visual English Minimal Design ===== */
+
+body{
+  background:#f8fafc;
+  color:#172033;
+  padding-bottom:85px;
+  letter-spacing:.1px;
+}
+
+header{
+  background:#ffffff;
+  color:#172554;
+  padding:27px 20px 20px;
+  border-bottom:1px solid #e8edf5;
+}
+
+header h1{
+  font-size:26px;
+  letter-spacing:-1px;
+  font-weight:800;
+}
+
+header p{
+  color:#94a3b8;
+  font-size:13px;
+}
+
+main{
+  padding:20px 16px 30px;
+}
+
+.card{
+  border:1px solid #edf0f5;
+  border-radius:20px;
+  padding:20px;
+  box-shadow:0 5px 22px rgba(15,23,42,.035);
+  margin-bottom:17px;
+}
+
+h2{
+  font-size:21px;
+  letter-spacing:-.5px;
+}
+
+button{
+  border-radius:13px;
+  transition:background .2s,transform .2s;
+}
+
+button:active{
+  transform:scale(.98);
+}
+
+.primary{
+  background:#2563eb;
+  color:white;
+}
+
+.home-grid{
+  gap:12px;
+}
+
+.home-button{
+  background:#ffffff;
+  border:1px solid #e7edf5;
+  border-radius:17px;
+  min-height:115px;
+  padding:17px;
+}
+
+.home-button strong{
+  color:#172554;
+  font-size:16px;
+}
+
+.home-button span{
+  color:#94a3b8;
+  line-height:1.6;
+}
+
+.photo{
+  width:100%;
+  height:min(62vh,430px);
+  min-height:280px;
+  object-fit:cover;
+  border-radius:17px;
+  background:#e2e8f0;
+}
+
+.question{
+  font-size:23px;
+  line-height:1.4;
+  margin:22px 0;
+  color:#172554;
+}
+
+.options{
+  gap:12px;
+}
+
+.options button{
+  border:1px solid #e2e8f0;
+  border-radius:15px;
+  padding:10px;
+  background:#f8fafc;
+}
+
+.options img{
+  height:145px;
+  border-radius:10px;
+}
+
+.feedback{
+  padding:8px 0;
+  line-height:1.6;
+}
+
+input{
+  border:1px solid #e2e8f0;
+  border-radius:12px;
+  background:#fbfdff;
+}
+
+input:focus{
+  outline:2px solid #bfdbfe;
+  border-color:#60a5fa;
+}
+
+.photo-choice{
+  border-radius:13px;
+  overflow:hidden;
+}
+
+.photo-choice img{
+  height:145px;
+  border-radius:8px;
+}
+
+.word{
+  padding:17px 0;
+}
+
+.back{
+  font-weight:bold;
+}
+
+/* Bottom Navigation */
+.bottom-nav{
+  position:fixed;
+  z-index:1000;
+  bottom:0;
+  left:0;
+  right:0;
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:2px;
+  padding:9px 5px calc(9px + env(safe-area-inset-bottom));
+  background:rgba(255,255,255,.96);
+  border-top:1px solid #e8edf5;
+  backdrop-filter:blur(15px);
+}
+
+.bottom-nav button{
+  background:transparent;
+  color:#94a3b8;
+  padding:7px 1px;
+  border-radius:12px;
+  font-size:11px;
+  font-weight:600;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:4px;
+}
+
+.bottom-nav button span{
+  font-size:19px;
+}
+
+.bottom-nav button.active{
+  color:#2563eb;
+  background:#eff6ff;
+}
+
+.bottom-nav button:active{
+  transform:scale(.96);
+}
 </style>
 </head>
 <body>
@@ -223,14 +411,20 @@ return String(value??"").replace(/[&<>"']/g,c=>({
 }
 
 function save(){
-localStorage.setItem("visualEnglishWords",JSON.stringify(words));
-}
+localStorage.setItem("visualEnglishWords",JSON.stringify(
 
 function showPage(page){
-["homePage","quizPage","listPage","addPage","recordPage"].forEach(id=>{
-$(id).classList.toggle("hidden",id!==page);
-});
+  ["homePage","quizPage","listPage","addPage","recordPage"].forEach(id=>{
+    $(id).classList.toggle("hidden",id!==page);
+  });
+
+  document.querySelectorAll(".bottom-nav button").forEach(button=>{
+    button.classList.toggle("active",button.dataset.page===page);
+  });
 }
+
+
+
 
 function shuffle(array){
 return [...array].sort(()=>Math.random()-.5);
